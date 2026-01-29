@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 시간표 매니저</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="header">
+            <h1>📚 2026년 Taeu의 1학기 시간표</h1>
+            <p class="subtitle">대학생을 위한 스마트 시간표 관리</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 왼쪽: 입력 폼 -->
+            <aside class="form-section">
+                <div class="form-card">
+                    <h2>강의 추가</h2>
+                    <form id="addClassForm">
+                        <div class="form-group">
+                            <label for="courseName">강의명</label>
+                            <input 
+                                type="text" 
+                                id="courseName" 
+                                placeholder="예: 데이터베이스" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="classroom">강의실</label>
+                            <input 
+                                type="text" 
+                                id="classroom" 
+                                placeholder="예: 공학관 101호" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="day">요일</label>
+                            <select id="day" required>
+                                <option value="">-- 선택 --</option>
+                                <option value="0">월</option>
+                                <option value="1">화</option>
+                                <option value="2">수</option>
+                                <option value="3">목</option>
+                                <option value="4">금</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startTime">시작 시간</label>
+                                <select id="startTime" required>
+                                    <option value="">-- 선택 --</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="09:30">09:30</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="10:30">10:30</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="11:30">11:30</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="12:30">12:30</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="13:30">13:30</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="14:30">14:30</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="15:30">15:30</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="16:30">16:30</option>
+                                    <option value="17:00">17:00</option>
+                                    <option value="17:30">17:30</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="endTime">종료 시간</label>
+                                <select id="endTime" required>
+                                    <option value="">-- 선택 --</option>
+                                    <option value="09:30">09:30</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="10:30">10:30</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="11:30">11:30</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="12:30">12:30</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="13:30">13:30</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="14:30">14:30</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="15:30">15:30</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="16:30">16:30</option>
+                                    <option value="17:00">17:00</option>
+                                    <option value="17:30">17:30</option>
+                                    <option value="18:00">18:00</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit">추가하기</button>
+                    </form>
+
+                    <!-- 추가된 강의 목록 -->
+                    <div class="course-list-section">
+                        <h3>추가된 강의</h3>
+                        <ul id="courseList" class="course-list"></ul>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 오른쪽: 시간표 -->
+            <main class="timetable-section">
+                <div class="timetable-container">
+                    <!-- 요일 헤더 -->
+                    <div class="timetable-header">
+                        <div class="time-label"></div>
+                        <div class="day-column">월</div>
+                        <div class="day-column">화</div>
+                        <div class="day-column">수</div>
+                        <div class="day-column">목</div>
+                        <div class="day-column">금</div>
+                    </div>
+
+                    <!-- 시간별 행 -->
+                    <div class="timetable-grid" id="timetableGrid">
+                        <!-- JavaScript로 동적 생성 -->
+                    </div>
+                </div>
+
+                <!-- 추가 기능 버튼 -->
+                <div class="action-buttons">
+                    <button id="clearBtn" class="btn-action btn-clear">초기화</button>
+                    <button id="saveImageBtn" class="btn-action btn-save">이미지로 저장</button>
+                    <button id="freeTimeBtn" class="btn-action btn-freetime">공강 시간 보기</button>
+                </div>
+
+                <!-- 공강 시간 표시 -->
+                <div id="freeTimeDisplay" class="free-time-display" style="display: none;">
+                    <h3>공강 시간</h3>
+                    <div id="freeTimeList"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 강의 메모 모달 -->
+    <div id="memoModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">강의명</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <textarea 
+                    id="memoText" 
+                    placeholder="이 강의에 대한 메모, 과제, 시험 일정을 적어보세요..."
+                    rows="6"
+                ></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="saveMemoBtn" class="btn-submit">저장</button>
+                <button id="closeMemoBtn" class="btn-cancel">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

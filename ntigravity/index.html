@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="홍길동 - 풀스택 개발자 포트폴리오">
+    <meta name="author" content="홍길동">
+    <title>홍길동 | 풀스택 개발자 포트폴리오</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 헤더 섹션 -->
+    <header class="hero" id="home">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <span class="logo-text">HGD</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+        
+        <div class="hero-content">
+            <div class="container">
+                <div class="hero-text fade-in">
+                    <p class="hero-greeting">안녕하세요, 저는</p>
+                    <h1 class="hero-name">홍길동</h1>
+                    <p class="hero-role">풀스택 개발자</p>
+                    <p class="hero-description">
+                        혁신적인 웹 애플리케이션과 사용자 중심의 솔루션을 만듭니다
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+                        <a href="#contact" class="btn btn-secondary">연락하기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About 섹션 -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <span class="section-tag">소개</span>
+                <h2 class="section-title">About Me</h2>
+            </div>
+            
+            <div class="about-content fade-in-up">
+                <div class="about-card glass-card">
+                    <div class="about-text">
+                        <p class="about-intro">
+                            안녕하세요! 저는 5년 이상의 경력을 가진 풀스택 개발자 홍길동입니다. 
+                            사용자 경험을 최우선으로 생각하며, 최신 기술 스택을 활용하여 확장 가능하고 
+                            성능이 우수한 웹 애플리케이션을 개발합니다.
+                        </p>
+                        <p class="about-details">
+                            프론트엔드부터 백엔드, 클라우드 인프라까지 전 영역에 걸친 경험을 바탕으로 
+                            비즈니스 문제를 기술적 솔루션으로 해결하는 것을 즐깁니다. 
+                            끊임없이 배우고 성장하며, 팀과 함께 더 나은 제품을 만들어가는 것에 열정을 가지고 있습니다.
+                        </p>
+                    </div>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">5+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">30+</div>
+                            <div class="stat-label">Projects Completed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Technologies</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects 섹션 -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <span class="section-tag">포트폴리오</span>
+                <h2 class="section-title">Featured Projects</h2>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- 프로젝트 카드 1 -->
+                <div class="project-card glass-card fade-in-up">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">E-Commerce Platform</h3>
+                        <p class="project-description">
+                            React와 Node.js를 활용한 풀스택 이커머스 플랫폼. 
+                            실시간 재고 관리, 결제 시스템 통합, 관리자 대시보드 구현.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">AWS</span>
+                        </div>
+                        <a href="https://github.com" target="_blank" class="project-link">
+                            <i class="fab fa-github"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 프로젝트 카드 2 -->
+                <div class="project-card glass-card fade-in-up">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Data Analytics Dashboard</h3>
+                        <p class="project-description">
+                            Python과 React를 사용한 실시간 데이터 분석 대시보드. 
+                            머신러닝 모델 통합, 데이터 시각화, RESTful API 제공.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">React</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">Docker</span>
+                        </div>
+                        <a href="https://github.com" target="_blank" class="project-link">
+                            <i class="fab fa-github"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 프로젝트 카드 3 -->
+                <div class="project-card glass-card fade-in-up">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Mobile-First Social App</h3>
+                        <p class="project-description">
+                            모바일 우선 소셜 네트워킹 앱. WebSocket을 활용한 실시간 채팅, 
+                            이미지 업로드, 소셜 로그인 통합 구현.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">React Native</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Socket.io</span>
+                            <span class="tag">Redis</span>
+                        </div>
+                        <a href="https://github.com" target="_blank" class="project-link">
+                            <i class="fab fa-github"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills 섹션 -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <span class="section-tag">전문 기술</span>
+                <h2 class="section-title">Tech Stack</h2>
+            </div>
+            
+            <div class="skills-grid fade-in-up">
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <p class="skill-name">React</p>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-node-js"></i>
+                    </div>
+                    <p class="skill-name">Node.js</p>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <p class="skill-name">Python</p>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-aws"></i>
+                    </div>
+                    <p class="skill-name">AWS</p>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-docker"></i>
+                    </div>
+                    <p class="skill-name">Docker</p>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-git-alt"></i>
+                    </div>
+                    <p class="skill-name">Git</p>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <p class="skill-name">Database</p>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <p class="skill-name">JavaScript</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact 섹션 -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <span class="section-tag">연락처</span>
+                <h2 class="section-title">Get In Touch</h2>
+            </div>
+            
+            <div class="contact-content fade-in-up">
+                <p class="contact-intro">
+                    프로젝트 협업이나 채용 문의가 있으시다면 언제든지 연락주세요. 
+                    새로운 기회와 도전을 항상 환영합니다!
+                </p>
+                
+                <div class="contact-methods">
+                    <a href="mailto:hong@example.com" class="contact-card glass-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <p>hong@example.com</p>
+                    </a>
+                    
+                    <a href="https://github.com/honggildong" target="_blank" class="contact-card glass-card">
+                        <div class="contact-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <h3>GitHub</h3>
+                        <p>@honggildong</p>
+                    </a>
+                    
+                    <a href="https://linkedin.com/in/honggildong" target="_blank" class="contact-card glass-card">
+                        <div class="contact-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <h3>LinkedIn</h3>
+                        <p>홍길동</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 홍길동. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="https://github.com/honggildong" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/honggildong" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:hong@example.com"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

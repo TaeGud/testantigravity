@@ -1,0 +1,326 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* ── App Container ── */
+.app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* ── Header ── */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0 20px;
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.city-select-wrapper select {
+    appearance: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 32px 8px 12px;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    box-shadow: var(--shadow);
+}
+
+.city-select-wrapper select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* ── API Key Section ── */
+.api-key-section {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.api-key-section p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.api-key-section a {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--primary);
+    margin-bottom: 14px;
+}
+
+.api-key-input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.api-key-input-row input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.api-key-input-row input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.api-key-input-row button {
+    padding: 10px 20px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.api-key-input-row button:hover {
+    background: var(--primary-dark);
+}
+
+/* ── Loading ── */
+.loading {
+    text-align: center;
+    padding: 60px 0;
+    color: var(--text-light);
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Error ── */
+.error-msg {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+}
+
+/* ── Current Weather ── */
+.current-weather {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    margin-bottom: 16px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+}
+
+.weather-icon {
+    font-size: 4rem;
+    margin-bottom: 8px;
+    line-height: 1;
+}
+
+.weather-info {
+    margin-bottom: 20px;
+}
+
+.temperature {
+    display: block;
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.weather-desc {
+    display: block;
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-top: 4px;
+}
+
+.weather-details {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.detail-label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.detail-value {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.update-time {
+    margin-top: 16px;
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+/* ── Hourly Forecast ── */
+.hourly-forecast {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 24px;
+}
+
+.hourly-forecast h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.hourly-list {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.hourly-list::-webkit-scrollbar {
+    height: 4px;
+}
+
+.hourly-list::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 2px;
+}
+
+.hourly-item {
+    flex: 0 0 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.hourly-item:first-child {
+    background: #eff6ff;
+}
+
+.hourly-time {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.hourly-icon {
+    font-size: 1.5rem;
+}
+
+.hourly-temp {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* ── Reset API Key Button ── */
+.btn-reset-key {
+    margin-top: 12px;
+    padding: 6px 14px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-light);
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.btn-reset-key:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    .app {
+        padding: 12px;
+    }
+
+    .header h1 {
+        font-size: 1.3rem;
+    }
+
+    .temperature {
+        font-size: 3rem;
+    }
+
+    .weather-icon {
+        font-size: 3.5rem;
+    }
+
+    .weather-details {
+        gap: 16px;
+    }
+
+    .hourly-item {
+        flex: 0 0 64px;
+    }
+}

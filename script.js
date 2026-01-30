@@ -76,6 +76,11 @@ function attachEventListeners() {
     document.getElementById('clearBtn').addEventListener('click', clearAllCourses);
     document.getElementById('saveImageBtn').addEventListener('click', saveAsImage);
     document.getElementById('freeTimeBtn').addEventListener('click', toggleFreeTime);
+    document.getElementById('saveJSONBtn').addEventListener('click', saveToJSON);
+    document.getElementById('loadJSONBtn').addEventListener('click', function() {
+        document.getElementById('jsonFileInput').click();
+    });
+    document.getElementById('jsonFileInput').addEventListener('change', loadFromJSON);
 
     // 모달
     document.querySelector('.modal-close').addEventListener('click', closeModal);
@@ -422,6 +427,65 @@ function saveAsImage() {
         link.click();
     });
     */
+}
+
+// ============================================
+// JSON 파일로 저장/불러오기
+// ============================================
+
+function saveToJSON() {
+    const data = {
+        courses: courses,
+        courseMemos: courseMemos,
+        courseIdCounter: courseIdCounter,
+        savedDate: new Date().toISOString(),
+        semester: '2026년 1학기'
+    };
+
+    const jsonString = JSON.stringify(data, null, 2);
+    const blob = new Blob([jsonString], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `timetable_${new Date().getTime()}.json`;
+    link.click();
+    
+    URL.revokeObjectURL(url);
+    alert('✅ 시간표가 JSON 파일로 저장되었습니다!');
+}
+
+function loadFromJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            
+            // 데이터 유효성 검사
+            if (!data.courses || !Array.isArray(data.courses)) {
+                throw new Error('유효하지 않은 JSON 형식입니다.');
+            }
+
+            courses = data.courses || [];
+            courseMemos = data.courseMemos || {};
+            courseIdCounter = data.courseIdCounter || courses.length;
+
+            renderCourseList();
+            renderTimetable();
+            
+            alert(`✅ JSON 파일이 성공적으로 로드되었습니다!\n저장일: ${new Date(data.savedDate).toLocaleString()}`);
+        } catch (error) {
+            alert(`❌ 파일 로드 실패: ${error.message}`);
+            console.error('JSON 로드 오류:', error);
+        }
+    };
+    reader.readAsText(file);
+
+    // input 초기화 (같은 파일을 다시 선택할 수 있도록)
+    event.target.value = '';
 }
 
 // ============================================

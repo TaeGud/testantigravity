@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>날씨 앱</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 헤더 -->
+        <header class="header">
+            <h1>날씨</h1>
+            <div class="city-select-wrapper">
+                <select id="citySelect">
+                    <!-- cities.js에서 동적 생성 -->
+                </select>
+            </div>
+        </header>
+
+        <!-- API 키 입력 (최초 1회) -->
+        <div id="apiKeySection" class="api-key-section">
+            <p>기상청 단기예보 API 키를 입력하세요.</p>
+            <a href="https://www.data.go.kr/data/15084084/openapi.do" target="_blank" rel="noopener">API 키 발급받기</a>
+            <div class="api-key-input-row">
+                <input type="text" id="apiKeyInput" placeholder="Encoding 인증키 붙여넣기">
+                <button id="apiKeySaveBtn">저장</button>
+            </div>
+        </div>
+
+        <!-- 로딩 -->
+        <div id="loading" class="loading" style="display:none;">
+            <div class="spinner"></div>
+            <p>날씨 정보를 불러오는 중...</p>
+        </div>
+
+        <!-- 에러 -->
+        <div id="error" class="error-msg" style="display:none;"></div>
+
+        <!-- 현재 날씨 -->
+        <section id="currentWeather" class="current-weather" style="display:none;">
+            <div class="weather-icon" id="weatherIcon"></div>
+            <div class="weather-info">
+                <span class="temperature" id="temperature">--</span>
+                <span class="weather-desc" id="weatherDesc">--</span>
+            </div>
+            <div class="weather-details">
+                <div class="detail-item">
+                    <span class="detail-label">습도</span>
+                    <span class="detail-value" id="humidity">--%</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">풍속</span>
+                    <span class="detail-value" id="windSpeed">--m/s</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">강수형태</span>
+                    <span class="detail-value" id="rainType">--</span>
+                </div>
+            </div>
+            <p class="update-time" id="updateTime"></p>
+            <button id="resetApiKeyBtn" class="btn-reset-key">API 키 변경</button>
+        </section>
+
+        <!-- 시간별 예보 -->
+        <section id="hourlyForecast" class="hourly-forecast" style="display:none;">
+            <h2>시간별 예보</h2>
+            <div class="hourly-list" id="hourlyList">
+                <!-- 동적 생성 -->
+            </div>
+        </section>
+    </div>
+
+    <script src="cities.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
